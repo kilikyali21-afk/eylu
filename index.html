@@ -4,234 +4,129 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Fatma’ya – Bir Eylül Akşamı</title>
-  <meta name="description" content="Sevgilim Fatma’ya armağan edilen tek şarkılık romantik müzik sitesi." />
   <style>
     :root{
-      --bg1:#0f172a; /* slate-900 */
-      --bg2:#1f2937; /* gray-800 */
-      --accent:#f43f5e;/* rose-500 */
-      --accent-2:#f59e0b;/* amber-500 */
-      --text:#e5e7eb;/* gray-200 */
-      --muted:#94a3b8;/* slate-400 */
-      --card:#111827ee;/* gray-900 alpha */
+      --bg1:#0f172a;
+      --bg2:#1f2937;
+      --accent:#f43f5e;
+      --accent-2:#f59e0b;
+      --text:#e5e7eb;
+      --muted:#94a3b8;
     }
-    html,body{height:100%}
     body{
-      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
-      color:var(--text);
-      background: radial-gradient(1200px 800px at 20% 10%, #1e293b 0%, var(--bg1) 50%),
-                  radial-gradient(900px 700px at 90% 10%, #0b1324 0%, var(--bg2) 60%);
-      overflow-x: hidden;
+      margin:0; font-family:sans-serif; color:var(--text);
+      background:linear-gradient(160deg,var(--bg1),var(--bg2));
+      display:flex; flex-direction:column; min-height:100vh;
     }
-    .wrap{min-height:100dvh; display:grid; grid-template-rows:auto 1fr auto}
-    header{
-      padding:24px 16px; text-align:center;
-    }
-    header h1{margin:0; font-size:clamp(20px, 4vw, 40px); letter-spacing:.5px}
-    header p{margin:.35rem 0 0; color:var(--muted)}
+    header{text-align:center; padding:1.5rem;}
+    header h1{margin:0; font-size:clamp(1.5rem,4vw,2.5rem);}
+    header p{margin-top:.5rem; color:var(--muted); font-size:clamp(.9rem,2.5vw,1.1rem)}
 
-    .hero{position:relative; display:grid; place-items:center; padding:20px}
+    .player{
+      flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      padding:1rem; gap:1.5rem;
+    }
     .cover{
-      width:min(1150px,90vw); aspect-ratio:16/9; position:relative; overflow:hidden; border-radius:24px;
-      box-shadow: 0 20px 60px rgba(0,0,0,.45);
-      background:linear-gradient(135deg,#0b1324, #1f2937);
-      isolation:isolate;
+      width:100%; max-width:600px; aspect-ratio:16/9; border-radius:1rem; overflow:hidden;
+      box-shadow:0 10px 30px rgba(0,0,0,.5);
     }
-    .cover img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.05) saturate(1.05) brightness(.75)}
-    .soft-vignette{position:absolute; inset:0; background:radial-gradient(120% 120% at 50% 30%, #0000 0 40%, #0008 75%, #000d 100%)}
-    .glass{
-      position:absolute; left:50%; bottom:24px; translate:-50% 0; width:min(860px, calc(100% - 32px));
-      background:linear-gradient( to bottom right, #0b102066, #11182799);
-      backdrop-filter: blur(10px) saturate(1.2);
-      border:1px solid #ffffff1a; border-radius:18px; padding:14px; 
+    .cover img{width:100%; height:100%; object-fit:cover;}
+
+    .controls{width:100%; max-width:600px; background:#111827cc; backdrop-filter:blur(8px);
+      border-radius:1rem; padding:1rem; display:flex; flex-direction:column; gap:.75rem;}
+    .row{display:flex; align-items:center; gap:.75rem; flex-wrap:wrap;}
+    .btn{flex:0 0 auto; border:none; background:#ffffff22; color:#fff; width:44px; height:44px;
+      border-radius:.75rem; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+    .btn:hover{background:#ffffff33}
+
+    input[type=range]{flex:1; -webkit-appearance:none; height:8px; border-radius:4px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); cursor:pointer}
+    input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.4)}
+    input[type=range]::-moz-range-thumb{width:16px; height:16px; border-radius:50%; background:#fff; border:none; box-shadow:0 2px 6px rgba(0,0,0,.4)}
+
+    .time{font-size:.9rem; color:var(--muted)}
+
+    .lyrics{max-width:600px; margin:2rem auto; text-align:center; padding:1rem; background:#111827cc; border-radius:1rem;}
+    .lyrics h2{margin:0 0 .5rem; font-size:clamp(1.2rem,3vw,1.5rem)}
+    .lyrics p{margin:0; font-size:clamp(1rem,2.5vw,1.2rem); line-height:1.6}
+
+    footer{text-align:center; padding:1rem; color:var(--muted); font-size:.85rem}
+
+    @media(max-width:480px){
+      .row{flex-direction:column; align-items:stretch}
+      .btn{width:100%}
     }
-    .row{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
-
-    .thumb{flex:0 0 auto; width:72px; height:72px; border-radius:14px; overflow:hidden; position:relative}
-    .thumb img{width:100%; height:100%; object-fit:cover}
-    .meta{min-width:180px}
-    .title{font-weight:700; font-size:1.05rem}
-    .subtitle{font-size:.9rem; color:var(--muted)}
-
-    .controls{display:flex; align-items:center; gap:10px; margin-left:auto}
-    .btn{appearance:none; border:0; background:#ffffff12; color:#fff; width:42px; height:42px; border-radius:12px; display:grid; place-items:center; cursor:pointer}
-    .btn:hover{background:#ffffff22}
-    .btn:active{scale:.98}
-    .btn.wide{width:auto; padding:0 12px}
-
-    .seek-wrap{display:flex; align-items:center; gap:8px; width:100%; margin:10px 0 0}
-    .time{font-variant-numeric: tabular-nums; font-size:.9rem; color:var(--muted)}
-
-    input[type="range"]{ -webkit-appearance:none; appearance:none; width:100%; height:10px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); border-radius:999px; outline:none }
-    input[type="range"]::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.45)}
-    input[type="range"]::-moz-range-thumb{ width:18px; height:18px; border-radius:50%; background:#fff; border:0; box-shadow:0 2px 8px rgba(0,0,0,.45)}
-
-    .vol-wrap{display:flex; align-items:center; gap:8px; min-width:190px}
-    .vol-wrap input{max-width:120px}
-
-    .lyrics{
-      max-width: min(900px, 92vw);
-      margin: 28px auto 64px; 
-      background:linear-gradient( to bottom right, #0b102066, #11182799);
-      border:1px solid #ffffff1a; border-radius:24px; padding:22px 20px; 
-      backdrop-filter: blur(8px);
-      box-shadow: 0 20px 60px rgba(0,0,0,.35);
-    }
-    .lyrics h2{margin:0 0 6px; font-size:clamp(18px, 3.3vw, 26px)}
-    .lyrics p{margin:0; line-height:1.7; font-size:clamp(16px, 3.2vw, 18px)}
-
-    footer{color:var(--muted); text-align:center; padding:24px}
-    .credit{font-size:.85rem}
-
-    /* Small screens */
-    @media (max-width:640px){
-      .thumb{width:56px; height:56px}
-      .meta{min-width:120px}
-      .controls{margin-left:0; width:100%}
-      .vol-wrap{width:100%; justify-content:flex-start}
-      .vol-wrap input{flex:1}
-    }
-
-    /* Tiny hearts */
-    .float-heart{ position:absolute; pointer-events:none; font-size:12px; opacity:.8; animation: rise 4s linear forwards }
-    @keyframes rise{ to{ transform: translateY(-120px); opacity:0 } }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>Fatma’ya Armağan ♡</h1>
-      <p>Bir eylül akşamına yakışan tek şey senin aşkın hayatım</p>
-    </header>
+  <header>
+    <h1>Fatma Hanımm ♡</h1>
+    <p>Bir eylül akşamına en çok sen yakışırsın aşkımm</p>
+  </header>
 
-    <main class="hero">
-      <div class="cover" id="cover">
-        <!-- Ücretsiz kapak fotoğrafı: Unsplash öne çıkan "Adana" görseli.
-             İstersen kendi bulduğun linki aşağıdaki src’ye yapıştır.  -->
-        <img id="coverImg" src="a.jpeg" alt="Adana kapak fotoğrafı" />
-        <div class="soft-vignette"></div>
+  <main class="player">
+    <div class="cover">
+      <!-- Kendi bilgisayarındaki fotoğrafı buraya koy, örn: img/adana.jpg -->
+      <img src="a.jpeg" alt="Adana kapak fotoğrafı" />
+    </div>
 
-        <!-- Müzik Çalar Cam Kartı -->
-        <div class="glass">
-          <div class="row">
-            <div class="thumb"><img id="thumbImg" src="b.jpeg" alt="Kapak"/></div>
-            <div class="meta">
-              <div class="title">Bir Eylül Akşamı</div>
-              <div class="subtitle">Bülent'den → Fatma’ya</div>
-            </div>
-
-            <div class="controls">
-              <button class="btn" id="back10" title="10 sn geri">⏪</button>
-              <button class="btn" id="play" title="Oynat/Durdur">▶️</button>
-              <button class="btn" id="fwd10" title="10 sn ileri">⏩</button>
-              <button class="btn" id="mute" title="Ses Aç/Kapat">🔊</button>
-              <div class="vol-wrap">
-                <span class="time" id="cur">0:00</span>
-                <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Zaman çubuğu" />
-                <span class="time" id="dur">0:00</span>
-              </div>
-              <div class="vol-wrap">
-                <span class="time">Ses</span>
-                <input type="range" id="vol" min="0" max="1" step="0.01" value="0.85" aria-label="Ses seviyesi" />
-              </div>
-            </div>
-          </div>
-        </div>
+    <div class="controls">
+      <div class="row">
+        <button class="btn" id="back10">⏪</button>
+        <button class="btn" id="play">▶️</button>
+        <button class="btn" id="fwd10">⏩</button>
+        <button class="btn" id="mute">🔊</button>
       </div>
+      <div class="row">
+        <span class="time" id="cur">0:00</span>
+        <input type="range" id="seek" min="0" max="100" step="0.1" value="0">
+        <span class="time" id="dur">0:00</span>
+      </div>
+      <div class="row">
+        <span class="time">Ses</span>
+        <input type="range" id="vol" min="0" max="1" step="0.01" value="0.8">
+      </div>
+    </div>
+  </main>
 
-      <section class="lyrics" aria-label="Şarkı sözleri">
-        <h2>Şarkı Sözlerinden</h2>
-        <p>
-          “Aşık olacak gibisin, gözlerinde atıyor kalbin<br/>
-          Ve bir eylül akşamında, yaprak çıtırtılarıyla, yürüyorsun”
-        </p>
-      </section>
-    </main>
+  <section class="lyrics">
+    <h2>Şarkı Sözlerinden</h2>
+    <p>“Aşık olacak gibisin, gözlerinde atıyor kalbin<br>
+    Ve bir eylül akşamında, yaprak çıtırtılarıyla, yürüyorsun”</p>
+  </section>
 
-    <footer>
-      <div class="credit">Hayatımın en güzeline...</div>
-    </footer>
-  </div>
+  <footer>
+    Fatma’ya özel hazırlanmıştır.
+  </footer>
 
-  <!-- Müzik dosyası: kendi mp3’ünü proje klasörüne koy ve aşağıdaki src’yi ona göre değiştir. -->
-  <audio id="audio" preload="metadata" src="a.mp3"></audio>
+  <audio id="audio" src="a.mp3" preload="metadata"></audio>
 
   <script>
-    const audio = document.getElementById('audio');
-    const playBtn = document.getElementById('play');
-    const muteBtn = document.getElementById('mute');
-    const seek = document.getElementById('seek');
-    const vol = document.getElementById('vol');
-    const cur = document.getElementById('cur');
-    const dur = document.getElementById('dur');
-    const back10 = document.getElementById('back10');
-    const fwd10 = document.getElementById('fwd10');
-    const cover = document.getElementById('cover');
+    const audio=document.getElementById('audio');
+    const playBtn=document.getElementById('play');
+    const muteBtn=document.getElementById('mute');
+    const seek=document.getElementById('seek');
+    const vol=document.getElementById('vol');
+    const cur=document.getElementById('cur');
+    const dur=document.getElementById('dur');
+    const back10=document.getElementById('back10');
+    const fwd10=document.getElementById('fwd10');
 
-    function fmtTime(s){
-      if(!isFinite(s)) return '0:00';
-      const m = Math.floor(s/60);
-      const sec = Math.floor(s%60).toString().padStart(2,'0');
-      return `${m}:${sec}`;
-    }
+    function fmtTime(s){if(!isFinite(s))return '0:00';let m=Math.floor(s/60);let sec=Math.floor(s%60).toString().padStart(2,'0');return `${m}:${sec}`}
 
-    // Play/Pause
-    function toggle(){ if(audio.paused) audio.play(); else audio.pause(); }
-    playBtn.addEventListener('click', toggle);
-    document.addEventListener('keydown', (e)=>{
-      if(e.code === 'Space'){ e.preventDefault(); toggle(); }
-      if(e.code === 'ArrowLeft'){ audio.currentTime = Math.max(0, audio.currentTime-5); }
-      if(e.code === 'ArrowRight'){ audio.currentTime = Math.min(audio.duration||0, audio.currentTime+5); }
-    });
+    playBtn.addEventListener('click',()=>{if(audio.paused)audio.play();else audio.pause();});
+    audio.addEventListener('play',()=>playBtn.textContent='⏸️');
+    audio.addEventListener('pause',()=>playBtn.textContent='▶️');
 
-    audio.addEventListener('play', ()=>{ playBtn.textContent = '⏸️'; floatHeart(); });
-    audio.addEventListener('pause', ()=> playBtn.textContent = '▶️');
+    audio.addEventListener('loadedmetadata',()=>{seek.max=audio.duration;dur.textContent=fmtTime(audio.duration)});
+    audio.addEventListener('timeupdate',()=>{seek.value=audio.currentTime;cur.textContent=fmtTime(audio.currentTime)});
+    seek.addEventListener('input',()=>audio.currentTime=seek.value);
 
-    // Time & Seek
-    audio.addEventListener('loadedmetadata', ()=>{
-      seek.max = audio.duration;
-      dur.textContent = fmtTime(audio.duration);
-    });
-    audio.addEventListener('timeupdate', ()=>{
-      seek.value = audio.currentTime;
-      cur.textContent = fmtTime(audio.currentTime);
-    });
-    seek.addEventListener('input', ()=>{ audio.currentTime = seek.value; });
+    vol.addEventListener('input',()=>{audio.volume=vol.value; audio.muted=vol.value==0; updateMuteIcon();});
+    muteBtn.addEventListener('click',()=>{audio.muted=!audio.muted; updateMuteIcon();});
+    function updateMuteIcon(){muteBtn.textContent=(audio.muted||audio.volume==0)?'🔇':'🔊'}
 
-    // Volume & Mute
-    vol.addEventListener('input', ()=>{ audio.volume = vol.value; if(audio.volume === 0) audio.muted = true; else audio.muted = false; updateMuteIcon(); });
-    muteBtn.addEventListener('click', ()=>{ audio.muted = !audio.muted; updateMuteIcon(); });
-    function updateMuteIcon(){ muteBtn.textContent = (audio.muted || audio.volume===0) ? '🔇' : '🔊'; }
-
-    // Skip
-    back10.addEventListener('click', ()=>{ audio.currentTime = Math.max(0, audio.currentTime - 10); });
-    fwd10.addEventListener('click', ()=>{ audio.currentTime = Math.min(audio.duration||0, audio.currentTime + 10); });
-
-    // Small floating heart when play pressed
-    function floatHeart(){
-      const h = document.createElement('div');
-      h.className = 'float-heart';
-      h.textContent = '❤';
-      const x = Math.random()* (window.innerWidth*0.6) + (window.innerWidth*0.2);
-      const y = window.innerHeight*0.65;
-      h.style.left = x+'px'; h.style.top = y+'px';
-      h.style.color = Math.random()>.5 ? 'var(--accent)' : 'var(--accent-2)';
-      document.body.appendChild(h);
-      setTimeout(()=> h.remove(), 4000);
-    }
-
-    // Persist last volume
-    const savedVol = localStorage.getItem('fatma_vol');
-    if(savedVol!==null){ vol.value = savedVol; audio.volume = +savedVol; }
-    audio.addEventListener('volumechange', ()=>{
-      localStorage.setItem('fatma_vol', audio.muted? 0 : audio.volume);
-    });
-
-    // In case the Unsplash featured endpoint yields a non-Adana image, allow manual override via hash:
-    // Örn: index.html#img=https://...jpg
-    const hashParams = new URLSearchParams(location.hash.replace('#',''));
-    const imgUrl = hashParams.get('img');
-    if(imgUrl){ document.getElementById('coverImg').src = imgUrl; document.getElementById('thumbImg').src = imgUrl; }
+    back10.addEventListener('click',()=>audio.currentTime=Math.max(0,audio.currentTime-10));
+    fwd10.addEventListener('click',()=>audio.currentTime=Math.min(audio.duration,audio.currentTime+10));
   </script>
 </body>
 </html>
